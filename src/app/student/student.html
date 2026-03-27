@@ -1,0 +1,71 @@
+<p>student works!</p>
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css"
+/>
+
+<app-navbar></app-navbar>
+
+<div class="bg-light">
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 50vh">
+    <div class="card profile-card shadow mt-4">
+      <div class="card-body text-center">
+        <img
+          [src]="student.photoUrl"
+          alt="{{ student.name }}"
+          class="rounded-circle profile-img mb-3 w-25"
+        />
+        <h3 class="card-title mb-0">{{ student.name }}</h3>
+        <h6 class="card-subtitle mb-2 text-muted">
+          <i class="bi bi-{{ student.gender }}"></i>{{ student.age }} years old
+        </h6>
+        <p class="text-muted">{{ student.position }}</p>
+        <p class="card-text w-75 mx-auto">{{ student.description }}</p>
+
+        <div class="d-flex justify-content-center mb-3">
+          <a [href]="student.twitter" class="btn btn-outline-primary me-2"
+            ><i class="bi bi-twitter"></i
+          ></a>
+          <a [href]="student.linkedin" class="btn btn-outline-primary me-2"
+            ><i class="bi bi-linkedin"></i
+          ></a>
+          <a [href]="student.github" class="btn btn-outline-primary"
+            ><i class="bi bi-github"></i
+          ></a>
+        </div>
+
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item bg-transparent">
+            <i class="bi bi-envelope-fill me-2"></i>{{ student.email }}
+          </li>
+          <li class="list-group-item bg-transparent">
+            <i class="bi bi-geo-alt-fill me-2"></i>{{ student.location }}
+          </li>
+          <li class="list-group-item bg-transparent">
+            <i class="bi bi-briefcase-fill me-2"></i>{{ student.company }}
+          </li>
+        </ul>
+
+        <div class="d-flex justify-content-between text-center mt-4">
+          <div>
+            <h5 class="mb-0">1.5k</h5>
+            <small class="text-muted">Followers</small>
+          </div>
+          <div>
+            <h5 class="mb-0">120</h5>
+            <small class="text-muted">Projects</small>
+          </div>
+          <div>
+            <h5 class="mb-0">4.8</h5>
+            <small class="text-muted">Rating</small>
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4">Connect</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
