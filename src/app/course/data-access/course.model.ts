@@ -5,5 +5,10 @@ export interface Course {
   price: number;
   seats: number;
   image: string;
-  category: string;
+  category: CategoryModel['name'];
+}
+
+export interface CategoryModel {
+  id: number;
+  name: string;
 }

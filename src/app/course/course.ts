@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Course as CourseModel } from './data-access/course.model';
-import { Category } from '../category/category';
+import { Course as CourseModel, CategoryModel } from './data-access/course.model';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-course',
-  imports: [CommonModule, Category],
+  imports: [FormsModule],
   templateUrl: './course.html',
   styleUrl: './course.scss',
 })
@@ -75,11 +74,17 @@ export class Course {
       category: 'Security',
     },
   ];
-  filteredCourses: CourseModel[] = [];
 
-  constructor() {
-    this.filteredCourses = this.courses;
-  }
+  categories: CategoryModel[] = [
+    { id: 1, name: 'Educational' },
+    { id: 2, name: 'Programming' },
+    { id: 3, name: 'Web Development' },
+    { id: 4, name: 'Design' },
+    { id: 5, name: 'Data Science' },
+    { id: 6, name: 'Security' },
+  ];
+
+  selectedCategory: string = '';
 
   decreaseSeats(courseId: string) {
     const course = this.courses.find((c) => c.id === courseId);
@@ -88,7 +93,9 @@ export class Course {
     }
   }
 
-  filtereCourses(category: string) {
-    this.filteredCourses = this.courses.filter((c) => c.category === category);
+  get filteredCoursesByCategory(): CourseModel[] {
+    console.log('Selected Category:', this.selectedCategory);
+    if (!this.selectedCategory) return this.courses;
+    return this.courses.filter((c) => c.category === this.selectedCategory);
   }
 }

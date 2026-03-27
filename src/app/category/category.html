@@ -1,5 +1,0 @@
-<select class="form-select" (change)="($event) => onCategoryChange($event.target.value)">
-  @for (category of categories; track category.id) {
-  <option class="" value="{{ category.id }}">{{ category.name }}</option>
-  }
-</select>
