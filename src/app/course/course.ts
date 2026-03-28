@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { Course as CourseModel, CategoryModel } from './data-access/course.model';
 import { FormsModule } from '@angular/forms';
+import { DiscountPipe } from '../pipes/discount-pipe';
 
 @Component({
   selector: 'app-course',
-  imports: [FormsModule],
+  imports: [FormsModule, DiscountPipe],
   templateUrl: './course.html',
   styleUrl: './course.scss',
 })

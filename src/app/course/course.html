@@ -27,7 +27,10 @@
           </p>
           <hr />
           <div>
-            <p class="text-primary">Price <span class="fw-bold">${{ course.price }}</span></p>
+            <p class="text-primary">
+              Price <span class="text-decoration-line-through">${{ course.price }}</span>
+              <span class="fw-bold"> Price ${{ course.price | discount:10 }}</span>
+            </p>
             <!--<span class="course-seats" [class.low-seats]="course.seats <= 20">-->
             <p class="course-seats" [style]="{'color': course.seats <= 20 ? 'red' : 'green'}">
               {{ course.seats }} seats left
