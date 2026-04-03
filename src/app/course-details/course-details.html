@@ -1,0 +1,11 @@
+@if (course) {
+  <h1>{{ course.title }}</h1>
+  <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+  <p><strong>Category:</strong> {{ course.category }}</p>
+  <p><strong>Price:</strong> ${{ course.price }}</p>
+  <p><strong>Seats Left:</strong> {{ course.seats }}</p>
+  <a routerLink="/courses">Back to Courses</a>
+} @else {
+  <h1>Course not found</h1>
+  <a routerLink="/courses">Back to Courses</a>
+}

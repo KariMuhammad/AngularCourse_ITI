@@ -40,15 +40,15 @@
           <button
             class="btn btn-primary"
             [disabled]="course.seats === 0"
-            (click)="decreaseSeats(course.id)"
+            (click)="enrollCourse(course)"
           >
-            <!--{{ course.seats === 0 ? 'Fully Booked' : 'Enroll Now' }}-->
             @if (course.seats === 0) {
             <span>Fully Booked</span>
             } @else {
             <span>Enroll Now</span>
             }
           </button>
+          <a [routerLink]="['/course', course.id]" class="btn btn-info ms-2">Details</a>
         </div>
       </div>
     </div>

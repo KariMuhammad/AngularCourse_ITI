@@ -1,0 +1,14 @@
+<h2>My Order</h2>
+
+@if (enrolledCourses.length === 0) {
+  <p>No courses enrolled yet</p>
+} @else {
+  @for (course of enrolledCourses; track course.id) {
+    <app-order-item
+      [course]="course"
+      (removeItem)="onRemoveCourse($event)"
+    ></app-order-item>
+  }
+
+  <h3>Total Price: ${{ totalPrice }}</h3>
+}

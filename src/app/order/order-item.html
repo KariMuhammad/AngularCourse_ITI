@@ -1,0 +1,6 @@
+@if (course) {
+  <div class="order-item">
+    <p>{{ course.title }} - ${{ course.price }}</p>
+    <button (click)="onRemove()">Remove</button>
+  </div>
+}
